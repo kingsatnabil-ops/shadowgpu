@@ -1,0 +1,708 @@
+{
+  "version": 2,
+  "note": "Bibliothèque cache 24 templates (prompts FR/AR prêts). État honnête : simulation/aperçu, aucun MP4 réel généré dans cette page, aucune dépense. En production, chaque template est généré UNE fois pour de vrai sur serveur (API vidéo / GPU cloud), stocké, puis réutilisé avec incrustation logo/texte/prix sans régénérer. Jamais vendu comme GPU inventé ou gratuit. Un plat ou un bien généré est une ambiance générique, jamais présenté comme le plat/bien réel du client ; sa vraie photo est incrustée quand il en fournit une.",
+  "packs": [
+    {
+      "id": "pack-10",
+      "price_eur": 5,
+      "videos": 10,
+      "note": "Bibliothèque = 1 crédit/vidéo"
+    },
+    {
+      "id": "pack-30",
+      "price_eur": 15,
+      "videos": 30,
+      "note": "Bibliothèque = 1 crédit/vidéo"
+    }
+  ],
+  "rules": {
+    "library_credits": 1,
+    "custom_credits": 3,
+    "clip_8s_credits": 2,
+    "custom_note": "Sur mesure = 3 crédits, rationné"
+  },
+  "cost_reference_usd": {
+    "cache_hit": 0.0,
+    "clip_5s_api": 0.35,
+    "clip_8s_api": 0.56,
+    "prefill_24x5s_api": 8.4
+  },
+  "templates": [
+    {
+      "category": "e-commerce",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 42,
+      "id": "ecom-produit-zoom",
+      "keywords": [
+        "produit",
+        "zoom",
+        "boutique",
+        "vente",
+        "ecommerce",
+        "chaussure",
+        "montre",
+        "parfum"
+      ],
+      "prompt_canonical": "produit en zoom lent fond propre lumiere studio",
+      "title_ar": "منتج بتكبير، خلفية نظيفة",
+      "title_fr": "Produit en zoom, fond propre",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : un produit générique sans marque sur fond propre et lumineux, zoom lent et régulier vers le produit, lumière studio douce, reflets contrôlés, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: منتج عام بدون علامة على خلفية نظيفة ومضيئة، تكبير بطيء ومنتظم نحو المنتج، إضاءة استوديو ناعمة، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "category": "e-commerce",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 31,
+      "id": "ecom-unboxing",
+      "keywords": [
+        "unboxing",
+        "boite",
+        "ouverture",
+        "colis",
+        "revelation"
+      ],
+      "prompt_canonical": "unboxing mains ouverture boite produit revele",
+      "title_ar": "فتح علبة، إظهار المنتج",
+      "title_fr": "Unboxing mains, produit révélé",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : des mains ouvrent lentement une boîte neutre sans marque sur une table propre, le produit générique est révélé à la fin, lumière naturelle douce, plan stable, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour l'incrustation du client.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: يدان تفتحان ببطء علبة محايدة بدون علامة على طاولة نظيفة، ويظهر المنتج العام في النهاية، إضاءة طبيعية ناعمة، لقطة ثابتة، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة العميل.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "category": "restaurant",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 38,
+      "id": "resto-plat-vapeur",
+      "keywords": [
+        "restaurant",
+        "plat",
+        "nourriture",
+        "pizza",
+        "burger",
+        "tacos",
+        "menu"
+      ],
+      "prompt_canonical": "plat fumant gros plan restaurant appetissant",
+      "title_ar": "طبق ساخن، لقطة قريبة",
+      "title_fr": "Plat fumant, gros plan",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : gros plan sur un plat générique fumant, vapeur qui monte lentement, lumière chaude de restaurant, léger travelling avant, aucun texte, aucun logo, aucun filigrane. Ambiance générique uniquement : ne jamais présenter ce plat généré comme le plat réel du client ; incruster sa vraie photo quand il en fournit une.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: لقطة قريبة لطبق عام ساخن يتصاعد منه البخار ببطء، إضاءة مطعم دافئة، حركة خفيفة إلى الأمام، بدون نص وبدون شعار وبدون علامة مائية. أجواء عامة فقط: لا يُقدَّم هذا الطبق المولّد أبدًا على أنه طبق العميل الحقيقي؛ تُدمج صورته الحقيقية عند توفرها.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "category": "immobilier",
+      "duration_s": 5,
+      "format": "16:9",
+      "hits_seed": 27,
+      "id": "immo-salon-lumiere",
+      "keywords": [
+        "immobilier",
+        "appartement",
+        "maison",
+        "salon",
+        "location",
+        "vente maison"
+      ],
+      "prompt_canonical": "salon lumineux travelling lent appartement",
+      "title_ar": "صالون مضيء، حركة بطيئة",
+      "title_fr": "Salon lumineux, travelling lent",
+      "prompt_fr": "Vidéo horizontale 16:9, 5 secondes : salon générique lumineux, travelling lent de gauche à droite, grandes fenêtres, lumière du jour, aucun texte, aucun logo, aucun filigrane. Ambiance générique uniquement : ne jamais présenter ce bien généré comme le bien réel du client ; incruster ses vraies photos quand il en fournit.",
+      "prompt_ar": "فيديو أفقي 16:9، 5 ثوانٍ: صالون عام مضيء، حركة بطيئة من اليسار إلى اليمين، نوافذ كبيرة، ضوء النهار، بدون نص وبدون شعار وبدون علامة مائية. أجواء عامة فقط: لا يُقدَّم هذا العقار المولّد أبدًا على أنه عقار العميل الحقيقي؛ تُدمج صوره الحقيقية عند توفرها.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "category": "reseaux",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 55,
+      "id": "reseaux-hook-texte",
+      "keywords": [
+        "tiktok",
+        "reel",
+        "short",
+        "hook",
+        "texte",
+        "promo",
+        "soldes"
+      ],
+      "prompt_canonical": "hook texte anime fond degrade promo",
+      "title_ar": "نص متحرك، خلفية متدرجة",
+      "title_fr": "Hook texte animé, fond dégradé",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : fond dégradé coloré animé en douceur, formes abstraites qui bougent lentement, grand espace libre au centre pour incruster ensuite le texte promo du client, aucun texte généré dans l'image, aucun logo, aucun filigrane.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: خلفية متدرجة ملونة تتحرك بهدوء، أشكال مجردة بطيئة، مساحة فارغة كبيرة في الوسط لإضافة نص العميل الترويجي لاحقًا، بدون نص مولّد داخل الصورة وبدون شعار وبدون علامة مائية.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "category": "musique",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 19,
+      "id": "musique-femme-rouge",
+      "keywords": [
+        "musique",
+        "chanson",
+        "rouge",
+        "nuit",
+        "rnb",
+        "clip"
+      ],
+      "prompt_canonical": "ambiance rouge nuit regard camera clip musique",
+      "title_ar": "أجواء حمراء، نظرة للكاميرا",
+      "title_fr": "Ambiance rouge, regard caméra (style Bedroom)",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : ambiance nuit rouge cinématographique, silhouette générique de chanteuse de dos puis regard caméra, lumière rouge douce, mouvement lent, aucun texte, aucun logo, aucun filigrane, personnage fictif ne ressemblant à aucune personne réelle.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: أجواء ليلية حمراء سينمائية، صورة عامة لمغنية من الخلف ثم نظرة إلى الكاميرا، إضاءة حمراء ناعمة، حركة بطيئة، بدون نص وبدون شعار وبدون علامة مائية، شخصية خيالية لا تشبه أي شخص حقيقي.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "category": "enfant",
+      "duration_s": 5,
+      "format": "16:9",
+      "hits_seed": 14,
+      "id": "enfant-ballon",
+      "keywords": [
+        "enfant",
+        "ballon",
+        "parc",
+        "leo",
+        "lila",
+        "histoire"
+      ],
+      "prompt_canonical": "enfant ballon rouge parc histoire",
+      "title_ar": "طفل وبالون أحمر، حديقة",
+      "title_fr": "Enfant et ballon rouge, parc",
+      "prompt_fr": "Vidéo horizontale 16:9, 5 secondes : enfant fictif en dessin animé doux tenant un ballon rouge dans un parc ensoleillé, il avance lentement en souriant, couleurs tendres, aucun texte, aucun logo, aucun filigrane, aucun enfant réel.",
+      "prompt_ar": "فيديو أفقي 16:9، 5 ثوانٍ: طفل خيالي بأسلوب رسوم متحركة ناعمة يحمل بالونًا أحمر في حديقة مشمسة، يتقدم ببطء مبتسمًا، ألوان لطيفة، بدون نص وبدون شعار وبدون علامة مائية، بدون أي طفل حقيقي.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "category": "pub",
+      "duration_s": 5,
+      "format": "1:1",
+      "hits_seed": 33,
+      "id": "pub-logo-reveal",
+      "keywords": [
+        "logo",
+        "marque",
+        "intro",
+        "reveal",
+        "entreprise"
+      ],
+      "prompt_canonical": "revelation logo particules intro marque",
+      "title_ar": "ظهور الشعار، جزيئات",
+      "title_fr": "Révélation logo, particules",
+      "prompt_fr": "Vidéo carrée 1:1, 5 secondes : particules lumineuses qui convergent lentement vers le centre sur fond sombre élégant et laissent un espace libre au centre pour incruster ensuite le vrai logo du client, aucun logo généré, aucun texte, aucun filigrane.",
+      "prompt_ar": "فيديو مربع 1:1، 5 ثوانٍ: جزيئات مضيئة تتجمع ببطء نحو الوسط على خلفية داكنة أنيقة وتترك مساحة فارغة في الوسط لإضافة شعار العميل الحقيقي لاحقًا، بدون شعار مولّد وبدون نص وبدون علامة مائية.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "resto-pizza-fromage-file",
+      "category": "restaurant",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 0,
+      "keywords": [
+        "pizza",
+        "fromage",
+        "file",
+        "mozzarella",
+        "part",
+        "بيتزا",
+        "جبن"
+      ],
+      "prompt_canonical": "pizza fromage qui file part soulevee",
+      "title_fr": "Pizza, fromage qui file",
+      "title_ar": "بيتزا، جبن يمتد",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : gros plan sur une part de pizza générique soulevée lentement, fromage fondu qui file, lumière chaude, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client. Ambiance générique uniquement : ne jamais présenter ce plat/boisson généré comme le produit réel du client ; incruster sa vraie photo quand il en fournit une.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: لقطة قريبة لقطعة بيتزا عامة تُرفع ببطء وجبن ذائب يمتد، إضاءة دافئة، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا. أجواء عامة فقط: لا يُقدَّم هذا الطبق/المشروب المولّد أبدًا على أنه منتج العميل الحقيقي؛ تُدمج صورته الحقيقية عند توفرها.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "resto-burger-vapeur",
+      "category": "restaurant",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 0,
+      "keywords": [
+        "burger",
+        "vapeur",
+        "sandwich",
+        "fastfood",
+        "برغر"
+      ],
+      "prompt_canonical": "burger gros plan vapeur appetissant",
+      "title_fr": "Burger, gros plan vapeur",
+      "title_ar": "برغر، لقطة قريبة وبخار",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : gros plan sur un burger générique, légère vapeur, rotation très lente, fond sombre, lumière appétissante, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client. Ambiance générique uniquement : ne jamais présenter ce plat/boisson généré comme le produit réel du client ; incruster sa vraie photo quand il en fournit une.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: لقطة قريبة لبرغر عام، بخار خفيف، دوران بطيء جدًا، خلفية داكنة، إضاءة شهية، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا. أجواء عامة فقط: لا يُقدَّم هذا الطبق/المشروب المولّد أبدًا على أنه منتج العميل الحقيقي؛ تُدمج صورته الحقيقية عند توفرها.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "resto-tacos-assemblage",
+      "category": "restaurant",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 0,
+      "keywords": [
+        "tacos",
+        "assemblage",
+        "mexicain",
+        "wrap",
+        "تاكوس"
+      ],
+      "prompt_canonical": "tacos assemblage rapide ingredients",
+      "title_fr": "Tacos, assemblage rapide",
+      "title_ar": "تاكوس، تحضير سريع",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : assemblage rapide et propre d'un tacos générique, ingrédients frais ajoutés un à un vus du dessus, lumière claire, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client. Ambiance générique uniquement : ne jamais présenter ce plat/boisson généré comme le produit réel du client ; incruster sa vraie photo quand il en fournit une.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: تحضير سريع ونظيف لتاكوس عام، مكونات طازجة تُضاف واحدة تلو الأخرى من الأعلى، إضاءة واضحة، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا. أجواء عامة فقط: لا يُقدَّم هذا الطبق/المشروب المولّد أبدًا على أنه منتج العميل الحقيقي؛ تُدمج صورته الحقيقية عند توفرها.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "resto-cafe-latte-art",
+      "category": "restaurant",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 0,
+      "keywords": [
+        "cafe",
+        "latte",
+        "art",
+        "cappuccino",
+        "espresso",
+        "قهوة"
+      ],
+      "prompt_canonical": "cafe latte art lait verse tasse",
+      "title_fr": "Café, latte art",
+      "title_ar": "قهوة، رسم بالحليب",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : lait versé lentement dans une tasse de café générique formant un motif latte art, vapeur légère, lumière douce de café, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client. Ambiance générique uniquement : ne jamais présenter ce plat/boisson généré comme le produit réel du client ; incruster sa vraie photo quand il en fournit une.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: حليب يُسكب ببطء في فنجان قهوة عام مكوّنًا رسمًا بالحليب، بخار خفيف، إضاءة مقهى ناعمة، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا. أجواء عامة فقط: لا يُقدَّم هذا الطبق/المشروب المولّد أبدًا على أنه منتج العميل الحقيقي؛ تُدمج صورته الحقيقية عند توفرها.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "resto-dessert-chocolat-coulant",
+      "category": "restaurant",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 0,
+      "keywords": [
+        "dessert",
+        "chocolat",
+        "coulant",
+        "gateau",
+        "sucre",
+        "شوكولاتة",
+        "حلوى"
+      ],
+      "prompt_canonical": "dessert chocolat coulant cuillere",
+      "title_fr": "Dessert chocolat coulant",
+      "title_ar": "حلوى شوكولاتة سائلة",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : cuillère qui ouvre lentement un dessert générique au chocolat coulant, cœur fondant qui s'écoule, gros plan, lumière chaude, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client. Ambiance générique uniquement : ne jamais présenter ce plat/boisson généré comme le produit réel du client ; incruster sa vraie photo quand il en fournit une.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: ملعقة تفتح ببطء حلوى شوكولاتة عامة سائلة القلب، لقطة قريبة، إضاءة دافئة، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا. أجواء عامة فقط: لا يُقدَّم هذا الطبق/المشروب المولّد أبدًا على أنه منتج العميل الحقيقي؛ تُدمج صورته الحقيقية عند توفرها.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "resto-terrasse-coucher-soleil",
+      "category": "restaurant",
+      "duration_s": 5,
+      "format": "16:9",
+      "hits_seed": 0,
+      "keywords": [
+        "terrasse",
+        "coucher",
+        "soleil",
+        "restaurant",
+        "soir",
+        "غروب",
+        "مطعم"
+      ],
+      "prompt_canonical": "terrasse restaurant coucher soleil tables",
+      "title_fr": "Terrasse au coucher du soleil",
+      "title_ar": "شرفة مطعم عند الغروب",
+      "prompt_fr": "Vidéo horizontale 16:9, 5 secondes : terrasse de restaurant générique au coucher du soleil, tables dressées, travelling lent, ciel doré, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client. Ambiance générique uniquement : ne jamais présenter ce lieu généré comme le bien/lieu réel du client ; incruster ses vraies photos quand il en fournit.",
+      "prompt_ar": "فيديو أفقي 16:9، 5 ثوانٍ: شرفة مطعم عامة عند الغروب، طاولات مجهزة، حركة بطيئة، سماء ذهبية، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا. أجواء عامة فقط: لا يُقدَّم هذا المكان المولّد أبدًا على أنه عقار/مكان العميل الحقيقي؛ تُدمج صوره الحقيقية عند توفرها.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "ecom-parfum-vaporisation",
+      "category": "e-commerce",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 0,
+      "keywords": [
+        "parfum",
+        "vaporisation",
+        "flacon",
+        "doree",
+        "fragrance",
+        "عطر"
+      ],
+      "prompt_canonical": "parfum vaporisation lumiere doree flacon",
+      "title_fr": "Parfum, vaporisation dorée",
+      "title_ar": "عطر، رشة ذهبية",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : flacon de parfum générique sans marque, vaporisation fine dans une lumière dorée, gouttelettes scintillantes au ralenti, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: قارورة عطر عامة بدون علامة، رشة دقيقة في ضوء ذهبي، قطرات لامعة بالحركة البطيئة، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "ecom-montre-poignet",
+      "category": "e-commerce",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 0,
+      "keywords": [
+        "montre",
+        "poignet",
+        "travelling",
+        "luxe",
+        "ساعة"
+      ],
+      "prompt_canonical": "montre poignet travelling lent elegante",
+      "title_fr": "Montre au poignet, travelling",
+      "title_ar": "ساعة على المعصم، حركة بطيئة",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : montre générique sans marque portée au poignet, travelling lent le long du bras, reflets élégants, fond flou chic, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: ساعة عامة بدون علامة على المعصم، حركة بطيئة على طول الذراع، انعكاسات أنيقة، خلفية ضبابية راقية، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "ecom-chaussure-rotation-360",
+      "category": "e-commerce",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 0,
+      "keywords": [
+        "chaussure",
+        "rotation",
+        "360",
+        "sneaker",
+        "studio",
+        "حذاء"
+      ],
+      "prompt_canonical": "chaussure rotation 360 studio fond propre",
+      "title_fr": "Chaussure, rotation 360° studio",
+      "title_ar": "حذاء، دوران 360 درجة",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : chaussure générique sans marque en rotation 360 degrés sur fond studio propre, lumière nette, ombre douce, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: حذاء عام بدون علامة يدور 360 درجة على خلفية استوديو نظيفة، إضاءة واضحة، ظل ناعم، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "ecom-sac-main-rue",
+      "category": "e-commerce",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 0,
+      "keywords": [
+        "sac",
+        "main",
+        "rue",
+        "chic",
+        "mode",
+        "حقيبة"
+      ],
+      "prompt_canonical": "sac main porte rue chic mode",
+      "title_fr": "Sac à main porté, rue chic",
+      "title_ar": "حقيبة يد في شارع أنيق",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : sac à main générique sans marque porté à l'épaule, marche lente dans une rue chic floue en arrière-plan, lumière du jour, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: حقيبة يد عامة بدون علامة على الكتف، مشي بطيء في شارع أنيق ضبابي في الخلفية، ضوء النهار، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "ecom-cosmetique-creme-macro",
+      "category": "e-commerce",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 0,
+      "keywords": [
+        "cosmetique",
+        "creme",
+        "macro",
+        "texture",
+        "beaute",
+        "كريم",
+        "تجميل"
+      ],
+      "prompt_canonical": "cosmetique creme texture macro pot",
+      "title_fr": "Cosmétique, crème en macro",
+      "title_ar": "مستحضر تجميل، كريم عن قرب",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : texture de crème cosmétique générique en macro, spatule qui étale lentement une noisette de crème, lumière douce et propre, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: قوام كريم تجميل عام عن قرب شديد، ملعقة صغيرة تفرد الكريم ببطء، إضاءة ناعمة ونظيفة، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "ecom-bijou-fond-noir",
+      "category": "e-commerce",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 0,
+      "keywords": [
+        "bijou",
+        "scintillant",
+        "noir",
+        "bague",
+        "collier",
+        "مجوهرات"
+      ],
+      "prompt_canonical": "bijou scintillant fond noir lumiere",
+      "title_fr": "Bijou scintillant, fond noir",
+      "title_ar": "مجوهرات لامعة، خلفية سوداء",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : bijou générique scintillant sur fond noir, rotation lente, éclats de lumière contrôlés, rendu luxe, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: قطعة مجوهرات عامة لامعة على خلفية سوداء، دوران بطيء، ومضات ضوء متحكم بها، مظهر فاخر، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "immo-cuisine-moderne",
+      "category": "immobilier",
+      "duration_s": 5,
+      "format": "16:9",
+      "hits_seed": 0,
+      "keywords": [
+        "cuisine",
+        "moderne",
+        "travelling",
+        "appartement",
+        "مطبخ"
+      ],
+      "prompt_canonical": "cuisine moderne travelling lent lumineuse",
+      "title_fr": "Cuisine moderne, travelling",
+      "title_ar": "مطبخ عصري، حركة بطيئة",
+      "prompt_fr": "Vidéo horizontale 16:9, 5 secondes : cuisine moderne générique lumineuse, travelling lent le long du plan de travail, lumière du jour, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client. Ambiance générique uniquement : ne jamais présenter ce lieu généré comme le bien/lieu réel du client ; incruster ses vraies photos quand il en fournit.",
+      "prompt_ar": "فيديو أفقي 16:9، 5 ثوانٍ: مطبخ عصري عام مضيء، حركة بطيئة على طول سطح العمل، ضوء النهار، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا. أجواء عامة فقط: لا يُقدَّم هذا المكان المولّد أبدًا على أنه عقار/مكان العميل الحقيقي؛ تُدمج صوره الحقيقية عند توفرها.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "services-chambre-hotel",
+      "category": "services",
+      "duration_s": 5,
+      "format": "16:9",
+      "hits_seed": 0,
+      "keywords": [
+        "hotel",
+        "chambre",
+        "fenetre",
+        "vue",
+        "sejour",
+        "فندق",
+        "غرفة"
+      ],
+      "prompt_canonical": "chambre hotel vue fenetre lumiere matin",
+      "title_fr": "Chambre d'hôtel, vue fenêtre",
+      "title_ar": "غرفة فندق، إطلالة النافذة",
+      "prompt_fr": "Vidéo horizontale 16:9, 5 secondes : chambre d'hôtel générique propre et lumineuse, travelling lent vers la fenêtre et sa vue, lumière du matin, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client. Ambiance générique uniquement : ne jamais présenter ce lieu généré comme le bien/lieu réel du client ; incruster ses vraies photos quand il en fournit.",
+      "prompt_ar": "فيديو أفقي 16:9، 5 ثوانٍ: غرفة فندق عامة نظيفة ومضيئة، حركة بطيئة نحو النافذة وإطلالتها، ضوء الصباح، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا. أجواء عامة فقط: لا يُقدَّم هذا المكان المولّد أبدًا على أنه عقار/مكان العميل الحقيقي؛ تُدمج صوره الحقيقية عند توفرها.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "immo-facade-maison-drone",
+      "category": "immobilier",
+      "duration_s": 5,
+      "format": "16:9",
+      "hits_seed": 0,
+      "keywords": [
+        "facade",
+        "maison",
+        "drone",
+        "exterieur",
+        "jardin",
+        "منزل"
+      ],
+      "prompt_canonical": "facade maison drone lent exterieur",
+      "title_fr": "Façade maison, drone lent",
+      "title_ar": "واجهة منزل، تصوير جوي بطيء",
+      "prompt_fr": "Vidéo horizontale 16:9, 5 secondes : façade de maison générique vue en drone lent qui s'approche, jardin propre, ciel clair, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client. Ambiance générique uniquement : ne jamais présenter ce lieu généré comme le bien/lieu réel du client ; incruster ses vraies photos quand il en fournit.",
+      "prompt_ar": "فيديو أفقي 16:9، 5 ثوانٍ: واجهة منزل عامة بتصوير جوي بطيء يقترب، حديقة نظيفة، سماء صافية، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا. أجواء عامة فقط: لا يُقدَّم هذا المكان المولّد أبدًا على أنه عقار/مكان العميل الحقيقي؛ تُدمج صوره الحقيقية عند توفرها.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    },
+    {
+      "id": "services-salon-coiffure",
+      "category": "services",
+      "duration_s": 5,
+      "format": "9:16",
+      "hits_seed": 0,
+      "keywords": [
+        "coiffure",
+        "salon",
+        "avant",
+        "apres",
+        "cheveux",
+        "حلاقة",
+        "شعر"
+      ],
+      "prompt_canonical": "salon coiffure avant apres cheveux",
+      "title_fr": "Salon de coiffure, avant/après",
+      "title_ar": "صالون حلاقة، قبل وبعد",
+      "prompt_fr": "Vidéo verticale 9:16, 5 secondes : salon de coiffure générique lumineux, transition douce avant/après sur une coiffure fictive vue de dos, aucun visage réel reconnaissable, aucun texte, aucun logo, aucun filigrane, espace libre en bas pour incruster ensuite le logo, le texte et le prix du client. Ambiance générique uniquement : ne jamais présenter ce lieu généré comme le bien/lieu réel du client ; incruster ses vraies photos quand il en fournit.",
+      "prompt_ar": "فيديو عمودي 9:16، 5 ثوانٍ: صالون حلاقة عام مضيء، انتقال ناعم قبل/بعد على تسريحة خيالية من الخلف، بدون وجه حقيقي يمكن التعرف عليه، بدون نص وبدون شعار وبدون علامة مائية، مع مساحة فارغة في الأسفل لإضافة شعار العميل ونصه وسعره لاحقًا. أجواء عامة فقط: لا يُقدَّم هذا المكان المولّد أبدًا على أنه عقار/مكان العميل الحقيقي؛ تُدمج صوره الحقيقية عند توفرها.",
+      "credits": 1,
+      "status": "prompt_pret_a_generer",
+      "preview": "simulation",
+      "overlay_slots": [
+        "logo",
+        "texte",
+        "prix"
+      ]
+    }
+  ]
+}
